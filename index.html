@@ -116,9 +116,11 @@ a:focus-visible {
 .lede {
   color: var(--ink-muted);
   font-size: 17px;
-  max-width: 480px;
+  max-width: 640px;      /* three even lines on a wide screen, not four short ones */
   margin: 0 auto;
+  text-wrap: balance;    /* lines of similar length, where the browser supports it */
 }
+.nowrap { white-space: nowrap; } /* keeps a hyphenated phrase on one line */
 
 /* ---------- Sections ---------- */
 
@@ -293,7 +295,7 @@ main { padding-bottom: 40px; }
 /* --dir says which way a side poster travels to reach its place: it starts
    tucked behind the lead, so the left one (1) comes from its right and the
    right one (-1) from its left. */
-.plate__art li:nth-child(1) { order: 2; align-self: center; translate: 0 -12%; z-index: 2; transform-origin: 50% 40%; }
+.plate__art li:nth-child(1) { order: 2; align-self: center; translate: 0 -12%; z-index: 2; transform-origin: 50% 0; } /* the lead grows downward, so its headline stays in view and it never covers what is above it */
 .plate__art li:nth-child(2) { order: 1; align-self: flex-end; translate: 0 10%; --dir: 1; }
 .plate__art li:nth-child(3) { order: 3; align-self: flex-end; translate: 0 30%; --dir: -1; }
 /* Mirrored plate: keep the shallower poster on the copy's side. */
@@ -363,23 +365,14 @@ main { padding-bottom: 40px; }
       animation: fan-out linear both;
       animation-timeline: --art;
       /* Starts as the posters come into view. Finished once they are fully in
-         view on a wide screen, and by the middle of the screen on a phone. */
-      animation-range: entry 12% cover 42%;
+         view on a wide screen, and by the middle of the screen on a phone.
+         A plate that is already on screen when the page opens has no
+         "scrolling in" to follow, so the script gives it a range of its own
+         (--fan-from, --fan-to): its fan opens over the first stretch of
+         scrolling and closes again at the top of the page. */
+      animation-range: var(--fan-from, entry 12%) var(--fan-to, cover 42%);
     }
     .plate__art li:nth-child(1) { animation-name: lead-back; }
-
-    /* A plate that is already on screen as the page opens cannot be driven by
-       scrolling: it would sit frozen part-way through. The script marks its
-       stage and the same keyframes play once on a clock instead, held at the
-       start until its posters have loaded. */
-    .plate__stage.is-timed .plate__art li {
-      animation-timeline: auto;
-      animation-range: normal;
-      animation-duration: 1.2s;
-      animation-delay: 0.3s;
-      animation-play-state: paused;
-    }
-    .plate__stage.is-timed.is-playing .plate__art li { animation-play-state: running; }
   }
 
   @supports not (animation-timeline: view()) {
@@ -433,8 +426,7 @@ main { padding-bottom: 40px; }
     aspect-ratio: 5 / 3;
     min-height: 0;
   }
-  /* Grow from the top edge here, so the enlarged lead never covers the button above it. */
-  .plate__art li:nth-child(1) { align-self: start; translate: none; transform-origin: 50% 0; }
+  .plate__art li:nth-child(1) { align-self: start; translate: none; }
   .plate__art li:nth-child(2) { align-self: start; translate: 0 14%; }
   .plate__art li:nth-child(3) { align-self: start; translate: 0 24%; }
 }
@@ -562,7 +554,7 @@ footer {
     <div class="mark fade-in">HC</div>
     <p class="eyebrow fade-in delay-1">Independent iOS Studio</p>
     <h1 class="fade-in delay-1">Humble Code</h1>
-    <p class="lede fade-in delay-2">A one-person studio run by Mohibur — building modern, slightly-off-the-beaten-path iOS apps meant to be genuinely used, not just downloaded. Always experimenting, always open to hearing what works.</p>
+    <p class="lede fade-in delay-2">A one-person studio run by Mohibur — building modern, <span class="nowrap">slightly-off-the-beaten-path</span> iOS apps meant to be genuinely used, not just downloaded. Always experimenting, always open to hearing what works.</p>
   </div>
 </header>
 
@@ -589,7 +581,9 @@ footer {
          Screenshots are the App Store marketing images, 884 × 1920, shown
          as they are with no phone frame drawn round them.
 
-    Add class "plate--flip" to every second plate so the sides alternate.
+    Order: newest app first, the same order as /apps.
+    Add class "plate--flip" to every second plate so the sides alternate, and
+    give only the first plate's lead poster loading="eager".
     Each poster has two files: the full 884px image and a 440px copy in a
     "sm" folder, offered together through srcset so phones fetch the small one.
     They live in <app>/posters/ and <app>/posters/sm/ (01.webp, 02.webp …).
@@ -599,40 +593,8 @@ footer {
     <div class="wrap wrap--wide">
       <h2 class="section-label">On the App Store</h2>
 
-      <!-- ===== Learn Animals ===== -->
-      <article class="plate"
-               style="--plate:#35210f; --plate-2:#150e09; --on:#f4ede1; --on-muted:rgba(244,237,225,.66); --accent:#f0b04a; --btn-bg:#f4ede1; --btn-ink:#17110b">
-        <div class="plate__copy">
-          <div class="plate__id">
-            <img class="plate__icon" src="learn-animals/icon-new.png" width="64" height="64" alt="">
-            <div>
-              <h3 class="plate__name">Learn Animals</h3>
-              <p class="plate__eyebrow">Free · iPhone and iPad</p>
-            </div>
-          </div>
-          <p class="plate__hook">Tap him. He roars.</p>
-          <p class="plate__line">160 animals, 148 of them with a sound. Every one says its name, then tells you something you didn't know.</p>
-          <ul class="plate__facts">
-            <li>160 animals · 13 habitats</li>
-            <li>Six games · 56 badges</li>
-            <li>Offline · no account</li>
-          </ul>
-          <div class="plate__actions">
-            <a class="plate__btn" href="https://apps.apple.com/us/app/learn-animals-animal-sounds/id1619583155" data-goatcounter-click="appstore-learn-animals">View on the App Store</a>
-            <a class="plate__privacy" href="learn-animals/privacy.html" data-goatcounter-click="privacy-learn-animals">Privacy</a>
-          </div>
-        </div>
-        <div class="plate__stage">
-          <ul class="plate__art" role="list" aria-label="Learn Animals screenshots">
-            <li><img class="poster" src="learn-animals/posters/01.webp" srcset="learn-animals/posters/sm/01.webp 440w, learn-animals/posters/01.webp 883w" sizes="(max-width: 899px) 30vw, 324px" width="883" height="1920" alt="Tap him. He roars. A dinosaur fills the screen." loading="eager" decoding="async"></li>
-            <li><img class="poster" src="learn-animals/posters/04.webp" srcset="learn-animals/posters/sm/04.webp 440w, learn-animals/posters/04.webp 883w" sizes="(max-width: 899px) 30vw, 216px" width="883" height="1920" alt="Six ways to play: Guess the Sound, Memory Match, Mystery Animal, Animal CrossLink, Tip the Scales and Where in the Wild?" loading="lazy" decoding="async"></li>
-            <li><img class="poster" src="learn-animals/posters/05.webp" srcset="learn-animals/posters/sm/05.webp 440w, learn-animals/posters/05.webp 883w" sizes="(max-width: 899px) 30vw, 216px" width="883" height="1920" alt="Where in the Wild? Spin the globe and drop a pin where the giant panda lives." loading="lazy" decoding="async"></li>
-          </ul>
-        </div>
-      </article>
-
       <!-- ===== Grounded Facts ===== -->
-      <article class="plate plate--flip"
+      <article class="plate"
                style="--plate:#ece7dc; --plate-2:#dcd5c6; --on:#17150f; --on-muted:#5e5a50; --accent:#6f5410; --btn-bg:#17150f; --btn-ink:#f2ede2">
         <div class="plate__copy">
           <div class="plate__id">
@@ -656,9 +618,41 @@ footer {
         </div>
         <div class="plate__stage">
           <ul class="plate__art" role="list" aria-label="Grounded Facts screenshots">
-            <li><img class="poster" src="grounded/posters/01.webp" srcset="grounded/posters/sm/01.webp 440w, grounded/posters/01.webp 884w" sizes="(max-width: 899px) 30vw, 324px" width="884" height="1920" alt="A fact about honeybees and zero, with its source, a 2018 paper in Science, shown beneath it." loading="lazy" decoding="async"></li>
+            <li><img class="poster" src="grounded/posters/01.webp" srcset="grounded/posters/sm/01.webp 440w, grounded/posters/01.webp 884w" sizes="(max-width: 899px) 30vw, 324px" width="884" height="1920" alt="A fact about honeybees and zero, with its source, a 2018 paper in Science, shown beneath it." loading="eager" decoding="async"></li>
             <li><img class="poster" src="grounded/posters/02.webp" srcset="grounded/posters/sm/02.webp 440w, grounded/posters/02.webp 884w" sizes="(max-width: 899px) 30vw, 216px" width="884" height="1920" alt="Tap to see why it's true: the reasoning, the citation and a link to the source." loading="lazy" decoding="async"></li>
             <li><img class="poster" src="grounded/posters/04.webp" srcset="grounded/posters/sm/04.webp 440w, grounded/posters/04.webp 884w" sizes="(max-width: 899px) 30vw, 216px" width="884" height="1920" alt="A fact a day in a widget on the iPhone Home Screen." loading="lazy" decoding="async"></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ===== Learn Animals ===== -->
+      <article class="plate plate--flip"
+               style="--plate:#35210f; --plate-2:#150e09; --on:#f4ede1; --on-muted:rgba(244,237,225,.66); --accent:#f0b04a; --btn-bg:#f4ede1; --btn-ink:#17110b">
+        <div class="plate__copy">
+          <div class="plate__id">
+            <img class="plate__icon" src="learn-animals/icon-new.png" width="64" height="64" alt="">
+            <div>
+              <h3 class="plate__name">Learn Animals</h3>
+              <p class="plate__eyebrow">Free · iPhone and iPad</p>
+            </div>
+          </div>
+          <p class="plate__hook">Tap him. He roars.</p>
+          <p class="plate__line">160 animals, 148 of them with a sound. Every one says its name, then tells you something you didn't know.</p>
+          <ul class="plate__facts">
+            <li>160 animals · 13 habitats</li>
+            <li>Six games · 56 badges</li>
+            <li>Offline · no account</li>
+          </ul>
+          <div class="plate__actions">
+            <a class="plate__btn" href="https://apps.apple.com/us/app/learn-animals-animal-sounds/id1619583155" data-goatcounter-click="appstore-learn-animals">View on the App Store</a>
+            <a class="plate__privacy" href="learn-animals/privacy.html" data-goatcounter-click="privacy-learn-animals">Privacy</a>
+          </div>
+        </div>
+        <div class="plate__stage">
+          <ul class="plate__art" role="list" aria-label="Learn Animals screenshots">
+            <li><img class="poster" src="learn-animals/posters/01.webp" srcset="learn-animals/posters/sm/01.webp 440w, learn-animals/posters/01.webp 883w" sizes="(max-width: 899px) 30vw, 324px" width="883" height="1920" alt="Tap him. He roars. A dinosaur fills the screen." loading="lazy" decoding="async"></li>
+            <li><img class="poster" src="learn-animals/posters/04.webp" srcset="learn-animals/posters/sm/04.webp 440w, learn-animals/posters/04.webp 883w" sizes="(max-width: 899px) 30vw, 216px" width="883" height="1920" alt="Six ways to play: Guess the Sound, Memory Match, Mystery Animal, Animal CrossLink, Tip the Scales and Where in the Wild?" loading="lazy" decoding="async"></li>
+            <li><img class="poster" src="learn-animals/posters/05.webp" srcset="learn-animals/posters/sm/05.webp 440w, learn-animals/posters/05.webp 883w" sizes="(max-width: 899px) 30vw, 216px" width="883" height="1920" alt="Where in the Wild? Spin the globe and drop a pin where the giant panda lives." loading="lazy" decoding="async"></li>
           </ul>
         </div>
       </article>
@@ -718,11 +712,11 @@ footer {
 /* The motion itself is CSS. This script does two small things, and neither
    runs when the visitor has asked for reduced motion.
    1. Where the browser can tie motion to scrolling: if the first plate is
-      already on screen as the page opens, play its fan once on a clock.
+      already on screen as the page opens, tie its fan to the first stretch
+      of scrolling, so it behaves like every plate below it.
    2. Where it cannot (older Safari, Firefox): play each plate's entrance and
-      fan once, as it scrolls into view.
-   Either way a fan waits for its posters to load, so pictures never pop in
-   half-way through. */
+      fan once, as it scrolls into view, waiting for its posters to load so
+      pictures never pop in half-way through. */
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.Promise) return;
   var native = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
@@ -737,13 +731,31 @@ footer {
   };
 
   if (native) {
+    /* How much of the first plate's posters is on screen at the very top of
+       the page. If it is more than the point where a fan normally starts,
+       start this one there instead and run it over the next 380px of
+       scrolling. Re-measured when the layout settles and when the window's
+       width changes (not its height: phone toolbars resize it mid-scroll). */
     var first = document.querySelector('.plate__stage');
-    if (!first) return;
-    var box = first.getBoundingClientRect();
-    var seen = Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0);
-    if (seen < box.height * 0.4) return; /* below the fold: scrolling drives it */
-    first.classList.add('is-timed');
-    postersReady(first).then(function () { first.classList.add('is-playing'); });
+    var width = 0;
+    var place = function (force) {
+      if (!first || (force !== true && window.innerWidth === width)) return;
+      width = window.innerWidth;
+      var box = first.getBoundingClientRect();
+      var seen = window.innerHeight - (box.top + window.scrollY);
+      if (seen > box.height * 0.12) {
+        first.style.setProperty('--fan-from', 'cover ' + Math.round(seen) + 'px');
+        first.style.setProperty('--fan-to', 'cover ' + Math.round(seen + 380) + 'px');
+      } else {
+        first.style.removeProperty('--fan-from');
+        first.style.removeProperty('--fan-to');
+      }
+    };
+    place(true);
+    /* Web fonts and images shift the layout as they arrive: measure again then. */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(true); });
+    window.addEventListener('load', function () { place(true); });
+    window.addEventListener('resize', place);
     return;
   }
 

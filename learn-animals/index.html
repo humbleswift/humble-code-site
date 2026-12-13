@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Animals – Animal Sounds for iPhone and iPad</title>
+<meta name="description" content="160 animals, and every one says its own name. 148 make a sound. Facts read aloud, six games and 56 badges. Free on iPhone and iPad, no account, works offline. One-time unlock, no subscription.">
+<link rel="canonical" href="https://humble-code.com/learn-animals/">
+
+<!-- Smart App Banner: Safari on iPhone and iPad shows the App Store strip at the top of the page. -->
+<meta name="apple-itunes-app" content="app-id=1619583155, app-argument=https://humble-code.com/learn-animals/">
+
+<!-- Link previews (iMessage, WhatsApp, Slack, social) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Humble Code">
+<meta property="og:title" content="Learn Animals – Animal Sounds">
+<meta property="og:description" content="160 animals. 148 of them make a sound. Every one says its name. Free on iPhone and iPad.">
+<meta property="og:url" content="https://humble-code.com/learn-animals/">
+<meta property="og:image" content="https://humble-code.com/learn-animals/icon-new.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Learn Animals – Animal Sounds">
+<meta name="twitter:description" content="160 animals. 148 of them make a sound. Every one says its name. Free on iPhone and iPad.">
+<meta name="twitter:image" content="https://humble-code.com/learn-animals/icon-new.png">
+
+<link rel="icon" href="icon-new.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-new.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Learn Animals — app page
+   The top of the page is the app's plate from the home page, in the same
+   colours and with the same motion: the lead screenshot pulls back and the
+   other two fan out as the visitor starts to scroll. Below it, every
+   screenshot in a swipeable strip, then what the app does.
+   The plate styles and the script are the home page's own. If they change in
+   index.html, bring the change here too.
+   Tokens: warm charcoal background, ivory text, muted brass accent.
+   Display: Fraunces · Body: Inter · Utility: IBM Plex Mono
+   ========================================================================== */
+
+:root {
+  --bg: #14161a;
+  --surface: #1b1e23;
+  --ink: #edeae3;
+  --ink-muted: #9b9f94;
+  --brass: #c9a227;
+  --sage: #7c8d70;
+  --line: rgba(237, 234, 227, 0.09);
+  --radius: 14px;
+  --max-w: 760px;
+  --max-w-wide: 1120px;
+  --gutter: 24px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+
+a { color: var(--ink); text-decoration: none; }
+
+a:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.wrap--wide { max-width: calc(var(--max-w-wide) + 2 * var(--gutter)); }
+
+/* ---------- Top bar ---------- */
+
+.top { padding-top: 22px; padding-bottom: 18px; } /* keeps .wrap's side gutter */
+.back-link {
+  position: relative;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.back-link:hover { color: var(--brass); }
+
+/* ---------- Sections ---------- */
+
+.section-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin: 0 0 24px;
+}
+
+/* ---------- Plate: one live app ----------
+   The seven colour variables are set inline on the <header class="plate">. */
+
+.plate {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-areas: "copy art";
+  min-height: clamp(540px, 66vh, 660px);
+  margin: 0 0 clamp(20px, 3vw, 32px);
+  border-radius: clamp(24px, 3vw, 36px);
+  background: linear-gradient(160deg, var(--plate), var(--plate-2));
+  color: var(--on);
+  overflow: hidden;
+  overflow: clip; /* crops like hidden, but is not a scroll container, so the posters' scroll timeline still measures against the page */
+}
+
+.plate__copy {
+  grid-area: copy;
+  align-self: center;
+  padding: clamp(32px, 4.4vw, 56px);
+  padding-right: 24px;
+}
+/* Identity row: icon, the app's name and a mono line, as on the App Store. */
+.plate__id { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
+
+.plate__icon {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 22%;
+  box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.5);
+}
+
+.plate__name {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  margin: 0 0 5px;
+}
+
+.plate__eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+
+.plate__hook {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(34px, 3.6vw, 46px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin: 0 0 18px;
+  text-wrap: balance;
+}
+
+.plate__line {
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 38ch;
+  color: var(--on-muted);
+  margin: 0 0 24px;
+}
+
+.plate__facts {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  max-width: 38ch;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+.plate__facts li {
+  padding: 9px 0;
+  border-top: 1px solid rgba(128, 128, 128, 0.3);
+  border-top-color: color-mix(in srgb, currentColor 16%, transparent);
+}
+.plate__facts li:last-child {
+  border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+  border-bottom-color: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.plate__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; }
+
+.plate__privacy {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  color: var(--on-muted);
+  border-bottom: 1px solid transparent;
+}
+.plate__privacy:hover { color: var(--on); border-bottom-color: currentColor; }
+
+.plate a:focus-visible { outline-color: var(--accent); }
+
+/* ---------- Posters: three frameless screenshots per plate ----------
+   The first poster listed is the lead: it stands in the middle, whole.
+   The second and third sit either side and run off the plate's bottom edge. */
+
+.plate__stage { grid-area: art; position: relative; min-height: 0; }
+
+.plate__art {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0 40px 0 8px;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  --gap: 16px;                         /* also the distance a side poster travels past the lead */
+  gap: var(--gap);
+}
+
+.plate__art li { flex: 0 1 216px; min-width: 0; position: relative; z-index: 1; }
+/* --dir says which way a side poster travels to reach its place: it starts
+   tucked behind the lead, so the left one (1) comes from its right and the
+   right one (-1) from its left. */
+.plate__art li:nth-child(1) { order: 2; align-self: center; translate: 0 -12%; z-index: 2; transform-origin: 50% 0; } /* the lead grows downward, so its headline stays in view and it never covers what is above it */
+.plate__art li:nth-child(2) { order: 1; align-self: flex-end; translate: 0 10%; --dir: 1; }
+.plate__art li:nth-child(3) { order: 3; align-self: flex-end; translate: 0 30%; --dir: -1; }
+.poster {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 884 / 1920;
+  border-radius: 9% / 4.15%;           /* round corners that scale with the poster */
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 28px 60px -22px rgba(0, 0, 0, 0.6);
+  background: #0c0c0c;
+  transition: transform 0.4s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .plate__art li:hover .poster { transform: translateY(-6px); }
+}
+
+/* ---------- Motion: the pull-back and the fan ----------
+   The plate settles as it enters. Inside it, the lead poster starts large and
+   pulls back to its place while the two side posters slide out from behind it,
+   leaning outward like a hand of cards before they square up.
+   Transform and opacity only. It is tied to scrolling where the browser allows
+   (the posters' own box is the timeline, so it works the same on phones, where
+   the posters sit below the words); elsewhere the script at the foot of the
+   page plays it once. Nothing is pinned, and the motion is extra: with it off, or with no
+   script, every poster is simply in its place. */
+
+@keyframes plate-in {
+  from { opacity: 0.7; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+/* --from is the lead poster's starting size. Set it in a plate's style="" to
+   change it for that app; 1.5 is used when it is not set. */
+@keyframes lead-back {
+  0% { transform: scale(var(--from, 1.5)); animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+  72%, 100% { transform: scale(1); }
+}
+@keyframes fan-out {
+  0%, 10% {
+    opacity: 0;
+    transform: translateX(calc(var(--dir) * (100% + var(--gap)))) scale(0.82);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  26% { opacity: 1; }
+  66% {
+    opacity: 1;
+    transform: translateX(calc(var(--dir) * 16%)) scale(0.97) rotate(calc(var(--dir) * -4deg));
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+  100% { opacity: 1; transform: none; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .plate {
+      view-timeline: --plate block;
+      animation: plate-in linear both;
+      animation-timeline: --plate;
+      animation-range: entry 0% entry 35%;
+    }
+    .plate__stage { view-timeline: --art block; }
+    .plate__art li {
+      animation: fan-out linear both;
+      animation-timeline: --art;
+      /* Starts as the posters come into view. Finished once they are fully in
+         view on a wide screen, and by the middle of the screen on a phone.
+         A plate that is already on screen when the page opens has no
+         "scrolling in" to follow, so the script gives it a range of its own
+         (--fan-from, --fan-to): its fan opens over the first stretch of
+         scrolling and closes again at the top of the page. */
+      animation-range: var(--fan-from, entry 12%) var(--fan-to, cover 42%);
+    }
+    .plate__art li:nth-child(1) { animation-name: lead-back; }
+  }
+
+  @supports not (animation-timeline: view()) {
+    .js .plate {
+      opacity: 0.7;
+      transform: scale(0.97);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .js .plate.is-in { opacity: 1; transform: none; }
+
+    .js .plate__art li {
+      opacity: 0;
+      transform: translateX(calc(var(--dir) * (100% + var(--gap)))) scale(0.82);
+      transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.18s, opacity 0.3s ease 0.18s;
+    }
+    .js .plate__art li:nth-child(1) {
+      opacity: 1;
+      transform: scale(var(--from, 1.5));
+      transition: transform 0.9s cubic-bezier(0.3, 0, 0.2, 1);
+    }
+    .js .plate__stage.is-open .plate__art li { opacity: 1; transform: none; }
+  }
+}
+
+/* ---------- Plates on narrow screens: copy first, posters below ---------- */
+
+@media (max-width: 899px) {
+  .plate { display: block; min-height: 0; }
+
+  .plate__copy { padding: 28px 24px 8px; }
+  .plate__id { gap: 14px; margin-bottom: 22px; }
+  .plate__icon { width: 56px; height: 56px; }
+  .plate__name { font-size: 20px; }
+  .plate__hook { font-size: clamp(30px, 8.4vw, 40px); }
+  .plate__line { font-size: 16px; }
+
+  .plate__stage { padding: 22px 24px 0; }
+
+  /* Three equal posters across; the box is shorter than they are, so the
+     plate's bottom edge crops them. */
+  .plate__art {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    --gap: 10px;
+    gap: var(--gap);
+    align-items: start;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0;
+    aspect-ratio: 5 / 3;
+    min-height: 0;
+  }
+  .plate__art li:nth-child(1) { align-self: start; translate: none; }
+  .plate__art li:nth-child(2) { align-self: start; translate: 0 14%; }
+  .plate__art li:nth-child(3) { align-self: start; translate: 0 24%; }
+}
+
+@media (max-width: 480px) {
+  :root { --gutter: 16px; }
+}
+
+/* ---------- Plate, as this page's header ---------- */
+
+.plate { margin-bottom: 0; }
+
+/* The official App Store badge, with nothing drawn over it. */
+.store {
+  display: inline-block;
+  line-height: 0;
+  border-radius: 9px;
+  transition: transform 0.25s var(--ease);
+}
+.store img { width: 168px; height: auto; }
+.store:hover { transform: translateY(-1px); }
+
+.platform {
+  margin: 18px 0 0;
+  max-width: 38ch;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--on-muted);
+}
+
+/* Small text links: an invisible pad brings the tap area up to 44px without
+   changing the layout. */
+.plate__privacy, .contact-link, .fine a, .inline { position: relative; }
+.back-link::after, .plate__privacy::after, .contact-link::after, .fine a::after, .inline::after {
+  content: "";
+  position: absolute;
+  inset: -13px -10px;
+}
+
+/* ---------- Every screenshot: a swipeable strip of frameless posters ---------- */
+
+.strip-section { padding: clamp(40px, 6vw, 64px) 0 clamp(36px, 5vw, 56px); }
+.strip-section .section-label { margin-bottom: 4px; }
+
+.strip {
+  --poster-w: clamp(190px, 58vw, 250px);
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 22px var(--gutter) 30px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+.strip::-webkit-scrollbar { display: none; }
+.strip li { flex: 0 0 var(--poster-w); scroll-snap-align: start; }
+.strip:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; border-radius: 12px; }
+/* On wide screens the strip starts in line with the page's content column. */
+@media (min-width: 1168px) {
+  .strip {
+    padding-inline: calc((100vw - var(--max-w-wide)) / 2);
+    scroll-padding-inline: calc((100vw - var(--max-w-wide)) / 2);
+  }
+}
+
+.strip-hint {
+  margin: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* ---------- What it does ---------- */
+
+.block { padding: 0 0 clamp(44px, 6vw, 60px); }
+
+.feature-grid { display: grid; gap: 14px; }
+@media (min-width: 640px) { .feature-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.feature {
+  padding: 22px 22px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.feature h3 {
+  margin: 0 0 8px;
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 21px;
+}
+.feature p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+
+/* ---------- Lists: the six games, and the app at a glance ---------- */
+
+.fact-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.fact-list li {
+  display: grid;
+  grid-template-columns: 9.5em 1fr;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.fact-list b {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 400;
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brass);
+  padding-top: 3px;
+}
+.fact-list span { color: var(--ink-muted); }
+@media (max-width: 480px) {
+  .fact-list li { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* ---------- For grown-ups ---------- */
+
+.card {
+  padding: 26px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.card p { margin: 0 0 12px; color: var(--ink-muted); font-size: 15px; }
+.card p:last-child { margin-bottom: 0; }
+.inline { color: var(--brass); border-bottom: 1px solid transparent; }
+.inline:hover { border-color: var(--brass); }
+
+/* ---------- Closing call ---------- */
+
+.closing { padding: 0 0 72px; text-align: center; }
+.closing h2 {
+  margin: 0 0 10px;
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(26px, 5vw, 32px);
+}
+.closing p { margin: 0 0 24px; color: var(--ink-muted); }
+
+/* ---------- Footer ---------- */
+
+footer {
+  padding: 40px 0 56px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.tagline { margin: 0 0 14px; color: var(--ink-muted); font-size: 15px; }
+.contact-link {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  color: var(--brass);
+}
+.contact-link:hover { text-decoration: underline; }
+.fine { color: var(--ink-muted); font-size: 13px; margin: 14px 0 0; }
+.fine a { color: var(--ink-muted); border-bottom: 1px solid var(--line); }
+.fine a:hover { color: var(--brass); }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+<script data-goatcounter="https://humble-code.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<div class="wrap wrap--wide top">
+  <a href="../" class="back-link" data-goatcounter-click="learn-animals-to-home">← Humble Code</a>
+</div>
+
+<!--
+  THE PLATE
+  The same plate as on the home page: same seven colours, same three posters
+  (the FIRST one listed is the lead), same facts. When any of these change on
+  the home page, change them here too.
+  Posters live in posters/ (884px wide) and posters/sm/ (440px wide).
+-->
+<div class="wrap wrap--wide">
+  <header class="plate"
+          style="--plate:#35210f; --plate-2:#150e09; --on:#f4ede1; --on-muted:rgba(244,237,225,.66); --accent:#f0b04a; --btn-bg:#f4ede1; --btn-ink:#17110b">
+    <div class="plate__copy">
+      <div class="plate__id">
+        <img class="plate__icon" src="icon-new.png" width="64" height="64" alt="">
+        <div>
+          <h1 class="plate__name">Learn Animals</h1>
+          <p class="plate__eyebrow">Free · iPhone and iPad</p>
+        </div>
+      </div>
+      <p class="plate__hook">Tap him. He roars.</p>
+      <p class="plate__line">160 animals, 148 of them with a sound. Every one says its name, then tells you something you didn't know.</p>
+      <ul class="plate__facts">
+        <li>160 animals · 13 habitats</li>
+        <li>Six games · 56 badges</li>
+        <li>Offline · no account</li>
+      </ul>
+      <div class="plate__actions">
+        <a class="store" href="https://apps.apple.com/app/apple-store/id1619583155?pt=124194746&amp;ct=website&amp;mt=8" data-goatcounter-click="appstore-learn-animals-page" aria-label="Download Learn Animals on the App Store">
+          <img src="app-store-badge.png" width="168" height="56" alt="Download on the App Store">
+        </a>
+        <a class="plate__privacy" href="privacy.html" data-goatcounter-click="privacy-learn-animals">Privacy</a>
+      </div>
+      <p class="platform">iPhone and iPad · iOS 17 or later · Free, with a one-time unlock</p>
+    </div>
+    <div class="plate__stage">
+      <ul class="plate__art" role="list" aria-label="Learn Animals screenshots">
+          <li><img class="poster" src="posters/01.webp" srcset="posters/sm/01.webp 440w, posters/01.webp 883w" sizes="(max-width: 899px) 30vw, 324px" width="883" height="1920" alt="Tap him. He roars. A dinosaur fills the screen." loading="eager" decoding="async"></li>
+          <li><img class="poster" src="posters/04.webp" srcset="posters/sm/04.webp 440w, posters/04.webp 883w" sizes="(max-width: 899px) 30vw, 216px" width="883" height="1920" alt="Six ways to play: Guess the Sound, Memory Match, Mystery Animal, Animal CrossLink, Tip the Scales and Where in the Wild?" loading="lazy" decoding="async"></li>
+          <li><img class="poster" src="posters/05.webp" srcset="posters/sm/05.webp 440w, posters/05.webp 883w" sizes="(max-width: 899px) 30vw, 216px" width="883" height="1920" alt="Where in the Wild? Spin the globe and drop a pin where the giant panda lives." loading="lazy" decoding="async"></li>
+      </ul>
+    </div>
+  </header>
+</div>
+
+<main>
+
+<!-- ---------- Every screenshot ----------
+     One <li> per App Store screenshot, in the listing's order. -->
+<section class="strip-section" aria-labelledby="screens-label">
+  <div class="wrap wrap--wide">
+    <h2 class="section-label" id="screens-label">Every screen</h2>
+    <p class="strip-hint">Swipe or scroll sideways for all nine.</p>
+  </div>
+  <ul class="strip" tabindex="0" role="list" aria-label="All nine Learn Animals screenshots, scroll sideways">
+    <li><img class="poster" src="posters/01.webp" srcset="posters/sm/01.webp 440w, posters/01.webp 883w" sizes="(max-width: 600px) 58vw, 250px" width="883" height="1920" alt="Tap him. He roars. A dinosaur fills the screen." loading="lazy" decoding="async"></li>
+    <li><img class="poster" src="posters/02.webp" srcset="posters/sm/02.webp 440w, posters/02.webp 883w" sizes="(max-width: 600px) 58vw, 250px" width="883" height="1920" alt="160 animals across 13 worlds, shown as one collection grid." loading="lazy" decoding="async"></li>
+    <li><img class="poster" src="posters/03.webp" srcset="posters/sm/03.webp 440w, posters/03.webp 883w" sizes="(max-width: 600px) 58vw, 250px" width="883" height="1920" alt="A wall of dinosaurs: Memory Match on Hard, dealt from the Dinosaur Age." loading="lazy" decoding="async"></li>
+    <li><img class="poster" src="posters/04.webp" srcset="posters/sm/04.webp 440w, posters/04.webp 883w" sizes="(max-width: 600px) 58vw, 250px" width="883" height="1920" alt="Six ways to play: Guess the Sound, Memory Match, Mystery Animal, Animal CrossLink, Tip the Scales and Where in the Wild?" loading="lazy" decoding="async"></li>
+    <li><img class="poster" src="posters/05.webp" srcset="posters/sm/05.webp 440w, posters/05.webp 883w" sizes="(max-width: 600px) 58vw, 250px" width="883" height="1920" alt="Where in the Wild? Spin the globe and drop a pin where the giant panda lives." loading="lazy" decoding="async"></li>
+    <li><img class="poster" src="posters/06.webp" srcset="posters/sm/06.webp 440w, posters/06.webp 883w" sizes="(max-width: 600px) 58vw, 250px" width="883" height="1920" alt="Something just roared. What was it? Guess the Sound, with 148 animal sounds." loading="lazy" decoding="async"></li>
+    <li><img class="poster" src="posters/07.webp" srcset="posters/sm/07.webp 440w, posters/07.webp 883w" sizes="(max-width: 600px) 58vw, 250px" width="883" height="1920" alt="Every fact read out loud: the Woolly Mammoth's fact card." loading="lazy" decoding="async"></li>
+    <li><img class="poster" src="posters/08.webp" srcset="posters/sm/08.webp 440w, posters/08.webp 883w" sizes="(max-width: 600px) 58vw, 250px" width="883" height="1920" alt="56 badges to earn, shown as the actual badge artwork." loading="lazy" decoding="async"></li>
+    <li><img class="poster" src="posters/09.webp" srcset="posters/sm/09.webp 440w, posters/09.webp 883w" sizes="(max-width: 600px) 58vw, 250px" width="883" height="1920" alt="No account. No wi-fi. No fuss. Free to try: four habitats, 56 animals, six games." loading="lazy" decoding="async"></li>
+  </ul>
+</section>
+
+<!-- ---------- What it does ---------- -->
+<section class="block">
+  <div class="wrap">
+    <h2 class="section-label">What it does</h2>
+    <div class="feature-grid">
+      <article class="feature">
+        <h3>Hear</h3>
+        <p>Tap an animal and hear it. 148 of the 160 make a sound: the roar, the howl, the trumpet, the chirp. Tap its name and it says that too, so the word sticks.</p>
+      </article>
+      <article class="feature">
+        <h3>Learn</h3>
+        <p>Every animal has a fact read aloud. Turn the card over for its scientific name, weight, range, population and conservation status.</p>
+      </article>
+      <article class="feature">
+        <h3>Play</h3>
+        <p>Six games, from Guess the Sound to a globe you can spin. Every animal you see, hear, name or read about joins your collection.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- Six games ---------- -->
+<section class="block">
+  <div class="wrap">
+    <h2 class="section-label">Six games</h2>
+    <ul class="fact-list">
+      <li><b>Guess the Sound</b><span>A call plays. Pick the animal that made it.</span></li>
+      <li><b>Memory Match</b><span>Pairs in three modes: picture to picture, picture to name, picture to sound. One player, or two passing it between them.</span></li>
+      <li><b>Mystery Animal</b><span>A blurred picture clears in stages. The sooner you name it, the more it scores.</span></li>
+      <li><b>Animal CrossLink</b><span>Trace the letters to spell an animal into a mini-crossword, with a picture clue whenever you want one.</span></li>
+      <li><b>Tip the Scales</b><span>Which is heavier? Tip a seesaw, line animals up from lightest to heaviest, then guess a weight anywhere from a mosquito to a blue whale.</span></li>
+      <li><b>Where in the Wild?</b><span>Spin a 3D globe and send each animal home. Drop a pin and see how many kilometres out you were.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ---------- At a glance ---------- -->
+<section class="block">
+  <div class="wrap">
+    <h2 class="section-label">At a glance</h2>
+    <ul class="fact-list">
+      <li><b>Animals</b><span>160, across 13 habitats, from Farm &amp; Pets and Forest &amp; Woodland to the Dinosaur Age and the Ice Age Giants.</span></li>
+      <li><b>Sounds</b><span>148 of the animals make a sound, and every animal's name is spoken aloud.</span></li>
+      <li><b>Facts</b><span>One for every animal, read out loud.</span></li>
+      <li><b>Badges</b><span>56 to earn along the way. Four of them are secret.</span></li>
+      <li><b>Devices</b><span>iPhone and iPad, iOS 17 or later. Light and dark themes.</span></li>
+      <li><b>Offline</b><span>Every animal, sound and narration is on the device, so it all works in aeroplane mode: on the plane, in the tent, at the far end of the garden.</span></li>
+      <li><b>Price</b><span>Four habitats, 56 animals and all six games are free. One payment, once, opens all 160 animals and removes the ads. No subscription.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ---------- For grown-ups ---------- -->
+<section class="block">
+  <div class="wrap">
+    <h2 class="section-label">For grown-ups</h2>
+    <div class="card">
+      <p>No account, no sign-up, no email address. Nothing to set up before the first roar.</p>
+      <p>The free version shows ads. One payment removes them for good and opens all thirteen habitats. Progress stays on the device: no profile, no cloud, no sync.</p>
+      <p>Made in the UK by a one-person studio. Questions, ideas or a bug: <a class="inline" href="mailto:info@humble-code.com" data-goatcounter-click="email">info@humble-code.com</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- Closing ---------- -->
+<section class="closing">
+  <div class="wrap">
+    <h2>Every habitat. One app.</h2>
+    <p>Free on iPhone and iPad.</p>
+    <a class="store" href="https://apps.apple.com/app/apple-store/id1619583155?pt=124194746&amp;ct=website&amp;mt=8" data-goatcounter-click="appstore-learn-animals-page-bottom" aria-label="Download Learn Animals on the App Store">
+      <img src="app-store-badge.png" width="168" height="56" alt="Download on the App Store" loading="lazy">
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="tagline">Got an idea, a bug, or just a thought? I'd like to hear it.</p>
+    <a href="mailto:info@humble-code.com" class="contact-link" data-goatcounter-click="email">info@humble-code.com</a>
+    <p class="fine">© 2026 Humble Code. Built by Mohibur. · <a href="../terms.html" data-goatcounter-click="terms">Terms</a> · <a href="privacy.html" data-goatcounter-click="privacy-learn-animals">Privacy</a></p>
+  </div>
+</footer>
+
+<script>
+/* The motion itself is CSS. This script does two small things, and neither
+   runs when the visitor has asked for reduced motion.
+   1. Where the browser can tie motion to scrolling: if the first plate is
+      already on screen as the page opens, tie its fan to the first stretch
+      of scrolling, so it behaves like every plate below it.
+   2. Where it cannot (older Safari, Firefox): play each plate's entrance and
+      fan once, as it scrolls into view, waiting for its posters to load so
+      pictures never pop in half-way through. */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.Promise) return;
+  var native = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+
+  /* Settles when every poster in a stage has loaded, or after 1.2 seconds. */
+  var postersReady = function (stage) {
+    var loaded = Array.prototype.map.call(stage.querySelectorAll('img'), function (img) {
+      return img.decode ? img.decode().catch(function () {}) : null;
+    });
+    var cap = new Promise(function (resolve) { setTimeout(resolve, 1200); });
+    return Promise.race([Promise.all(loaded), cap]);
+  };
+
+  if (native) {
+    /* How much of the first plate's posters is on screen at the very top of
+       the page. If it is more than the point where a fan normally starts,
+       start this one there instead and run it over the next 380px of
+       scrolling. Re-measured when the layout settles and when the window's
+       width changes (not its height: phone toolbars resize it mid-scroll). */
+    var first = document.querySelector('.plate__stage');
+    var width = 0;
+    var place = function (force) {
+      if (!first || (force !== true && window.innerWidth === width)) return;
+      width = window.innerWidth;
+      var box = first.getBoundingClientRect();
+      var seen = window.innerHeight - (box.top + window.scrollY);
+      if (seen > box.height * 0.12) {
+        first.style.setProperty('--fan-from', 'cover ' + Math.round(seen) + 'px');
+        first.style.setProperty('--fan-to', 'cover ' + Math.round(seen + 380) + 'px');
+      } else {
+        first.style.removeProperty('--fan-from');
+        first.style.removeProperty('--fan-to');
+      }
+    };
+    place(true);
+    /* Web fonts and images shift the layout as they arrive: measure again then. */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(true); });
+    window.addEventListener('load', function () { place(true); });
+    window.addEventListener('resize', place);
+    return;
+  }
+
+  var watch = function (selector, threshold, onSeen) {
+    var els = document.querySelectorAll(selector);
+    if (!('IntersectionObserver' in window)) { els.forEach(onSeen); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        onSeen(entry.target);
+      });
+    }, { threshold: threshold });
+    els.forEach(function (el) { io.observe(el); });
+  };
+
+  watch('.plate', 0.18, function (plate) { plate.classList.add('is-in'); });
+  watch('.plate__stage', 0.4, function (stage) {
+    postersReady(stage).then(function () { stage.classList.add('is-open'); });
+  });
+})();
+</script>
+
+</body>
+</html>
