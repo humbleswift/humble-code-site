@@ -24,8 +24,16 @@ Static site for humble-code.com. No build step. GitHub Pages deploys `main`, so 
 - `app-ads.txt` is required for AdMob app verification. Do not remove or edit it unless the AdMob publisher line changes.
 - `CNAME` points the site at humble-code.com. Do not remove it.
 
+## Home page and /apps
+
+- `index.html` shows each live app as one `<article class="plate">`: a coloured card with the app's name, slogan, three facts, App Store button and three screenshot posters. `apps/index.html` (the page the social bios link to) shows the same apps as one `<a class="app app--plate">` card each. Both files carry a "how to add an app" comment; follow it.
+- A change to an app's name, slogan, facts, colours or screenshots goes into BOTH pages.
+- Posters are the app's App Store marketing screenshots, shown frameless (no drawn phone). They live in `<app>/posters/` at 884px wide and `<app>/posters/sm/` at 440px wide. Take them from the current App Store listing (`https://itunes.apple.com/lookup?id=<app id>&country=gb`, with the image URL suffix changed to `/886x1920bb.webp`), not from older files in the repo, and make the small copy with `cwebp -q 80 -resize 440 0`.
+- On the home page the FIRST poster listed is the lead; on `/apps` the SECOND is. The others fan out from behind it.
+- The motion is CSS (`@keyframes lead-back` and `fan-out`), tied to scrolling where the browser supports it. A plate must keep `overflow: clip`: `overflow: hidden` alone freezes the motion. Check Safari behaviour in the iOS Simulator before pushing motion changes.
+
 ## Analytics
 
 - Every HTML page carries the GoatCounter script just before `</head>`, exactly as in `index.html`. Any new page must include it. The dashboard is at humble-code.goatcounter.com; it is cookie-free, so no consent banner is needed.
-- The home page links carry `data-goatcounter-click` attributes so App Store, privacy, terms and email clicks show as named events. Give any new App Store button one, e.g. `appstore-<app>`. No footer disclosure line is shown; the owner chose not to have one.
+- The home page links carry `data-goatcounter-click` attributes so App Store, privacy, terms and email clicks show as named events. Give any new App Store button one, e.g. `appstore-<app>`. The footer link from the home page to `/apps` is `home-to-apps`; the `/apps` buttons use `appstore-<app>-bio` and keep the `pt=`/`ct=bio` campaign tokens in their links. No footer disclosure line is shown; the owner chose not to have one.
 - `google1a0f70b28bd0e1db.html` verifies humble-code.com in Google Search Console. Do not remove it; Google re-checks it periodically.

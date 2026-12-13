@@ -15,8 +15,18 @@
    One column, thumb-sized rows: every live app with one button to the App Store.
    Same tokens as index.html: warm charcoal, ivory text, muted brass accent.
 
-   To add an app: copy an <a class="app"> block, newest first, and give its
-   link the app's own id and a data-goatcounter-click of appstore-<app>-bio.
+   Each live app's card takes on the colours of its plate on the home page
+   and shows three small screenshot posters (from ../<app>/posters/sm/), which
+   fan open once when the card comes into view.
+
+   To add an app: copy an <a class="app app--plate"> block, newest first, and
+   give its link the app's own id and a data-goatcounter-click of
+   appstore-<app>-bio. Then set the seven colour variables in its style=""
+   (the same seven as the app's plate on the home page: --plate, --plate-2,
+   --on, --on-muted, --accent, --btn-bg, --btn-ink) and list three posters in
+   <span class="app__shots">: the small 440 x 956 copies of its screenshots.
+   The SECOND poster is the lead: the other two fan out from behind it.
+   The first card's posters load eagerly; every later card's are lazy.
    ========================================================================== */
 
 :root {
@@ -26,7 +36,6 @@
   --ink: #edeae3;
   --ink-muted: #9b9f94;
   --brass: #c9a227;
-  --brass-soft: rgba(201, 162, 39, 0.14);
   --sage: #7c8d70;
   --line: rgba(237, 234, 227, 0.09);
   --radius: 16px;
@@ -119,7 +128,7 @@ h1 {
 a.app:hover, a.app:focus-visible { border-color: rgba(201, 162, 39, 0.45); outline: none; }
 a.app:active { background: var(--surface-2); }
 
-.app img {
+.app > img {
   grid-row: 1 / span 2;
   width: 64px;
   height: 64px;
@@ -165,6 +174,67 @@ a.app:active { background: var(--surface-2); }
   color: var(--bg);
 }
 
+/* ---------- Live cards in their app's colours, with three posters ---------- */
+
+.app--plate {
+  background: linear-gradient(160deg, var(--plate), var(--plate-2));
+  border-color: transparent;
+  color: var(--on);
+}
+a.app--plate:active { background: var(--plate-2); }
+a.app--plate:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+
+.app--plate p { color: var(--on-muted); }
+.app--plate .new { color: var(--accent); border-color: currentColor; }
+.app--plate .get { background: var(--btn-bg); color: var(--btn-ink); }
+
+.app__shots {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  --gap: 8px;
+  gap: var(--gap);
+  margin-top: 14px;
+}
+
+/* Each poster shows its top two-thirds: the headline and the start of the
+   screen. Cropping keeps the card short enough that the next app is in view
+   on small phones and inside in-app browsers. */
+.app__shots img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 440 / 620;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: #0c0c0c;
+  display: block;
+}
+
+/* The fan: once a card is in view its middle poster settles back and the two
+   either side slide out from behind it. It plays once and takes under a
+   second; the card is tappable throughout. Only with script and with motion
+   welcome: otherwise the posters are simply in place. */
+.app__shots img { position: relative; z-index: 1; }
+.app__shots img:nth-child(2) { z-index: 2; }
+.app__shots img:nth-child(1) { --dir: 1; }
+.app__shots img:nth-child(3) { --dir: -1; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js .app__shots img {
+    opacity: 0;
+    transform: translateX(calc(var(--dir) * (100% + var(--gap)))) scale(0.86);
+    transition: transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) 0.12s, opacity 0.25s ease 0.12s;
+  }
+  .js .app__shots img:nth-child(2) {
+    opacity: 1;
+    transform: scale(1.12);
+    transition: transform 0.75s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  .js .app.is-open .app__shots img { opacity: 1; transform: none; }
+}
+
 .app.soon { opacity: 0.7; }
 .app.soon .get { background: transparent; color: var(--ink-muted); border: 1px dashed var(--line); font-weight: 400; }
 
@@ -182,9 +252,15 @@ footer { text-align: center; padding-top: 6px; }
 
 .site-link:hover { text-decoration: underline; }
 
+/* Invisible pad: brings the two footer links up to a 44px tap area. */
+.site-link, .fine a { position: relative; }
+.site-link::after, .fine a::after { content: ""; position: absolute; inset: -6px -10px; }
+.fine a::after { inset: -14px -8px; }
+
 .fine { color: var(--ink-muted); font-size: 13px; margin: 10px 0 0; }
 .fine a { color: var(--ink-muted); border-bottom: 1px solid var(--line); }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 <script data-goatcounter="https://humble-code.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -200,21 +276,33 @@ footer { text-align: center; padding-top: 6px; }
     <p class="label">On the App Store</p>
     <div class="apps">
 
-      <a class="app"
+      <a class="app app--plate"
+         style="--plate:#ece7dc; --plate-2:#dcd5c6; --on:#17150f; --on-muted:#5e5a50; --accent:#6f5410; --btn-bg:#17150f; --btn-ink:#f2ede2"
          href="https://apps.apple.com/app/apple-store/id6843190599?pt=124194746&amp;ct=bio&amp;mt=8"
          data-goatcounter-click="appstore-grounded-bio">
         <img src="../grounded/icon.png" alt="" width="64" height="64">
         <h2>Grounded Facts <span class="new">New</span></h2>
         <p>Surprising facts, each one with its source. Free to try.</p>
+        <span class="app__shots">
+          <img src="../grounded/posters/sm/02.webp" width="440" height="956" alt="" loading="eager" decoding="async">
+          <img src="../grounded/posters/sm/01.webp" width="440" height="956" alt="" loading="eager" decoding="async">
+          <img src="../grounded/posters/sm/04.webp" width="440" height="956" alt="" loading="eager" decoding="async">
+        </span>
         <span class="get">Open in the App Store</span>
       </a>
 
-      <a class="app"
+      <a class="app app--plate"
+         style="--plate:#35210f; --plate-2:#150e09; --on:#f4ede1; --on-muted:rgba(244,237,225,.66); --accent:#f0b04a; --btn-bg:#f4ede1; --btn-ink:#17110b"
          href="https://apps.apple.com/app/apple-store/id1619583155?pt=124194746&amp;ct=bio&amp;mt=8"
          data-goatcounter-click="appstore-learn-animals-bio">
         <img src="../learn-animals/icon-new.png" alt="" width="64" height="64">
         <h2>Learn Animals</h2>
         <p>Animal sounds, facts and games for young children. Free to play.</p>
+        <span class="app__shots">
+          <img src="../learn-animals/posters/sm/04.webp" width="440" height="957" alt="" loading="lazy" decoding="async">
+          <img src="../learn-animals/posters/sm/01.webp" width="440" height="957" alt="" loading="lazy" decoding="async">
+          <img src="../learn-animals/posters/sm/05.webp" width="440" height="957" alt="" loading="lazy" decoding="async">
+        </span>
         <span class="get">Open in the App Store</span>
       </a>
 
@@ -239,5 +327,37 @@ footer { text-align: center; padding-top: 6px; }
   </footer>
 
 </div>
+<script>
+/* Opens each card's fan once, when the card is on screen. It waits for the
+   card's posters to load (1.2 seconds at most) and for the page's own fade-in
+   to finish, so the fan is actually seen and no picture pops in half-way.
+   Without this script the posters are already in place: the stacked start
+   state needs the "js" class. */
+(function () {
+  var cards = document.querySelectorAll('.app--plate');
+  var began = Date.now();
+  var show = function (card) { card.classList.add('is-open'); };
+  if (!('IntersectionObserver' in window) || !window.Promise) { cards.forEach(show); return; }
+
+  var open = function (card) {
+    var loaded = Array.prototype.map.call(card.querySelectorAll('.app__shots img'), function (img) {
+      return img.decode ? img.decode().catch(function () {}) : null;
+    });
+    var cap = new Promise(function (resolve) { setTimeout(resolve, 1200); });
+    Promise.race([Promise.all(loaded), cap]).then(function () {
+      setTimeout(function () { show(card); }, Math.max(0, 800 - (Date.now() - began)));
+    });
+  };
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      io.unobserve(entry.target);
+      open(entry.target);
+    });
+  }, { threshold: 0.45 });
+  cards.forEach(function (card) { io.observe(card); });
+})();
+</script>
 </body>
 </html>
