@@ -372,15 +372,15 @@ a:focus-visible {
 
 .plate { margin-bottom: 0; }
 
-/* The official App Store badge, with nothing drawn over it. */
+/* The official App Store badge, with nothing drawn over it. Apple's rules:
+   one badge per layout, at least 40px tall, clear space of a quarter of its
+   height all round, never recoloured, angled or animated. */
 .store {
   display: inline-block;
   line-height: 0;
   border-radius: 9px;
-  transition: transform 0.25s var(--ease);
 }
-.store img { width: 168px; height: auto; }
-.store:hover { transform: translateY(-1px); }
+.store img { height: 56px; width: auto; }
 
 .platform {
   margin: 18px 0 0;
@@ -456,7 +456,7 @@ a:focus-visible {
 }
 .feature p { margin: 0; color: var(--ink-muted); font-size: 15px; }
 
-/* ---------- Lists: the six games, and the app at a glance ---------- */
+/* ---------- Lists ---------- */
 
 .fact-list {
   margin: 0;
@@ -486,7 +486,7 @@ a:focus-visible {
   .fact-list li { grid-template-columns: 1fr; gap: 4px; }
 }
 
-/* ---------- For grown-ups ---------- */
+/* ---------- Card ---------- */
 
 .card {
   padding: 26px 24px;
@@ -509,6 +509,18 @@ a:focus-visible {
   font-size: clamp(26px, 5vw, 32px);
 }
 .closing p { margin: 0 0 24px; color: var(--ink-muted); }
+.cta {
+  display: inline-block;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: transform 0.25s var(--ease);
+}
+.cta:hover { transform: translateY(-1px); }
 
 /* ---------- Footer ---------- */
 
@@ -564,7 +576,7 @@ footer {
       </ul>
       <div class="plate__actions">
         <a class="store" href="https://apps.apple.com/app/apple-store/id1619583155?pt=124194746&amp;ct=website&amp;mt=8" data-goatcounter-click="appstore-learn-animals-page" aria-label="Download Learn Animals on the App Store">
-          <img src="app-store-badge.png" width="168" height="56" alt="Download on the App Store">
+          <img src="../app-store-badge.svg" width="120" height="40" alt="Download on the App Store">
         </a>
         <a class="plate__privacy" href="privacy.html" data-goatcounter-click="privacy-learn-animals">Privacy</a>
       </div>
@@ -623,7 +635,6 @@ footer {
   </div>
 </section>
 
-<!-- ---------- Six games ---------- -->
 <section class="block">
   <div class="wrap">
     <h2 class="section-label">Six games</h2>
@@ -638,7 +649,6 @@ footer {
   </div>
 </section>
 
-<!-- ---------- At a glance ---------- -->
 <section class="block">
   <div class="wrap">
     <h2 class="section-label">At a glance</h2>
@@ -654,7 +664,6 @@ footer {
   </div>
 </section>
 
-<!-- ---------- For grown-ups ---------- -->
 <section class="block">
   <div class="wrap">
     <h2 class="section-label">For grown-ups</h2>
@@ -671,9 +680,8 @@ footer {
   <div class="wrap">
     <h2>Every habitat. One app.</h2>
     <p>Free on iPhone and iPad.</p>
-    <a class="store" href="https://apps.apple.com/app/apple-store/id1619583155?pt=124194746&amp;ct=website&amp;mt=8" data-goatcounter-click="appstore-learn-animals-page-bottom" aria-label="Download Learn Animals on the App Store">
-      <img src="app-store-badge.png" width="168" height="56" alt="Download on the App Store" loading="lazy">
-    </a>
+    <!-- A plain button, not a second badge: Apple's guidelines allow one App Store badge per layout. -->
+    <a class="cta" href="https://apps.apple.com/app/apple-store/id1619583155?pt=124194746&amp;ct=website&amp;mt=8" data-goatcounter-click="appstore-learn-animals-page-bottom">View on the App Store</a>
   </div>
 </section>
 

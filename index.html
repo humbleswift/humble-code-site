@@ -259,12 +259,24 @@ main { padding-bottom: 40px; }
 }
 .plate__privacy:hover { color: var(--on); border-bottom-color: currentColor; }
 
+.plate__more {
+  position: relative;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--on);
+  white-space: nowrap;
+}
+.plate__more span { display: inline-block; transition: transform 0.25s var(--ease); }
+.plate__more:hover span { transform: translateX(3px); }
+/* The privacy link sits on a line of its own beneath the two actions. */
+.plate__fine { margin: 16px 0 0; line-height: 1.2; }
+
 .plate a:focus-visible { outline-color: var(--accent); }
 
 /* Small text links: an invisible pad brings the tap area up to 44px without
    changing the layout. */
 .plate__privacy, .app-footnote a, .legal-links a, .contact-link, .all-apps { position: relative; }
-.plate__privacy::after, .app-footnote a::after,
+.plate__more::after, .plate__privacy::after, .app-footnote a::after,
 .legal-links a::after, .contact-link::after, .all-apps::after {
   content: "";
   position: absolute;
@@ -277,6 +289,11 @@ main { padding-bottom: 40px; }
    The second and third sit either side and run off the plate's bottom edge. */
 
 .plate__stage { grid-area: art; position: relative; min-height: 0; }
+
+/* The stage is a link to the app's own page, where every screenshot is shown:
+   tapping the screenshots is the natural way to ask for more of them. */
+a.plate__stage { display: block; color: inherit; }
+a.plate__stage:focus-visible { outline-offset: -8px; border-radius: 20px; }
 
 .plate__art {
   position: absolute;
@@ -453,6 +470,7 @@ main { padding-bottom: 40px; }
   padding: clamp(24px, 3.2vw, 36px) clamp(24px, 4.4vw, 56px);
 }
 .plate--soon .plate__id { margin-bottom: 0; }
+.plate--soon .plate__name { margin-bottom: 0; }
 .plate--soon .plate__line { flex: 1 1 280px; max-width: none; margin: 0; }
 
 .tagline { color: var(--ink-muted); font-size: 14.5px; margin: 0 0 20px; }
@@ -544,6 +562,10 @@ footer {
          and the three facts.
       3. The App Store link and its data-goatcounter-click="appstore-<slug>",
          and the privacy link with data-goatcounter-click="privacy-<slug>".
+         If the app has its own page (<slug>/index.html), keep the
+         "Learn more" link and the <a class="plate__stage"> round the posters,
+         both pointing at <slug>/. If it has none, delete the "Learn more"
+         link and make the stage a plain <div class="plate__stage">.
       4. The three posters in <ul class="plate__art">. The FIRST one listed is
          the lead: it stands in the middle and is the one that pulls back.
          The other two fan out from behind it to either side.
@@ -564,7 +586,7 @@ footer {
 
       <!-- ===== Grounded Facts ===== -->
       <article class="plate"
-               style="--plate:#ece7dc; --plate-2:#dcd5c6; --on:#17150f; --on-muted:#5e5a50; --accent:#6f5410; --btn-bg:#17150f; --btn-ink:#f2ede2">
+               style="--plate:#d2cbbb; --plate-2:#beb6a4; --on:#17150f; --on-muted:#454137; --accent:#4d3a08; --btn-bg:#17150f; --btn-ink:#f2ede2">
         <div class="plate__copy">
           <div class="plate__id">
             <img class="plate__icon" src="grounded/icon.png" width="64" height="64" alt="">
@@ -582,16 +604,17 @@ footer {
           </ul>
           <div class="plate__actions">
             <a class="plate__btn" href="https://apps.apple.com/app/grounded-facts/id6843190599" data-goatcounter-click="appstore-grounded">View on the App Store</a>
-            <a class="plate__privacy" href="grounded/privacy.html" data-goatcounter-click="privacy-grounded">Privacy</a>
+            <a class="plate__more" href="grounded/" data-goatcounter-click="more-grounded" aria-label="Learn more about Grounded Facts">Learn more <span aria-hidden="true">→</span></a>
           </div>
+          <p class="plate__fine"><a class="plate__privacy" href="grounded/privacy.html" data-goatcounter-click="privacy-grounded">Privacy</a></p>
         </div>
-        <div class="plate__stage">
+        <a class="plate__stage" href="grounded/" data-goatcounter-click="more-grounded-posters" aria-label="See every Grounded Facts screenshot">
           <ul class="plate__art" role="list" aria-label="Grounded Facts screenshots">
             <li><img class="poster" src="grounded/posters/01.webp" srcset="grounded/posters/sm/01.webp 440w, grounded/posters/01.webp 884w" sizes="(max-width: 899px) 30vw, 324px" width="884" height="1920" alt="A fact about honeybees and zero, with its source, a 2018 paper in Science, shown beneath it." loading="eager" decoding="async"></li>
             <li><img class="poster" src="grounded/posters/02.webp" srcset="grounded/posters/sm/02.webp 440w, grounded/posters/02.webp 884w" sizes="(max-width: 899px) 30vw, 216px" width="884" height="1920" alt="Tap to see why it's true: the reasoning, the citation and a link to the source." loading="lazy" decoding="async"></li>
             <li><img class="poster" src="grounded/posters/04.webp" srcset="grounded/posters/sm/04.webp 440w, grounded/posters/04.webp 884w" sizes="(max-width: 899px) 30vw, 216px" width="884" height="1920" alt="A fact a day in a widget on the iPhone Home Screen." loading="lazy" decoding="async"></li>
           </ul>
-        </div>
+        </a>
       </article>
 
       <!-- ===== Learn Animals ===== -->
@@ -614,16 +637,17 @@ footer {
           </ul>
           <div class="plate__actions">
             <a class="plate__btn" href="https://apps.apple.com/us/app/learn-animals-animal-sounds/id1619583155" data-goatcounter-click="appstore-learn-animals">View on the App Store</a>
-            <a class="plate__privacy" href="learn-animals/privacy.html" data-goatcounter-click="privacy-learn-animals">Privacy</a>
+            <a class="plate__more" href="learn-animals/" data-goatcounter-click="more-learn-animals" aria-label="Learn more about Learn Animals">Learn more <span aria-hidden="true">→</span></a>
           </div>
+          <p class="plate__fine"><a class="plate__privacy" href="learn-animals/privacy.html" data-goatcounter-click="privacy-learn-animals">Privacy</a></p>
         </div>
-        <div class="plate__stage">
+        <a class="plate__stage" href="learn-animals/" data-goatcounter-click="more-learn-animals-posters" aria-label="See every Learn Animals screenshot">
           <ul class="plate__art" role="list" aria-label="Learn Animals screenshots">
             <li><img class="poster" src="learn-animals/posters/01.webp" srcset="learn-animals/posters/sm/01.webp 440w, learn-animals/posters/01.webp 883w" sizes="(max-width: 899px) 30vw, 324px" width="883" height="1920" alt="Tap him. He roars. A dinosaur fills the screen." loading="lazy" decoding="async"></li>
             <li><img class="poster" src="learn-animals/posters/04.webp" srcset="learn-animals/posters/sm/04.webp 440w, learn-animals/posters/04.webp 883w" sizes="(max-width: 899px) 30vw, 216px" width="883" height="1920" alt="Six ways to play: Guess the Sound, Memory Match, Mystery Animal, Animal CrossLink, Tip the Scales and Where in the Wild?" loading="lazy" decoding="async"></li>
             <li><img class="poster" src="learn-animals/posters/05.webp" srcset="learn-animals/posters/sm/05.webp 440w, learn-animals/posters/05.webp 883w" sizes="(max-width: 899px) 30vw, 216px" width="883" height="1920" alt="Where in the Wild? Spin the globe and drop a pin where the giant panda lives." loading="lazy" decoding="async"></li>
           </ul>
-        </div>
+        </a>
       </article>
 
     </div>
@@ -632,8 +656,9 @@ footer {
   <!--
     COMING SOON
     An app that is not out yet is one slim plate: class "plate plate--soon",
-    its own colours (--plate, --plate-2, --on, --on-muted, --accent), icon,
-    name, one sentence and its privacy link. No posters and no button.
+    its own colours (--plate, --plate-2, --on, --on-muted), icon, name, one
+    sentence and its privacy link. No posters, no button and no status line:
+    the heading already says it is coming soon.
     On launch day, move the app up as a full plate (see the notes above).
   -->
   <section class="soon" id="development">
@@ -642,12 +667,11 @@ footer {
 
       <!-- ===== Learn Phonics ===== -->
       <article class="plate plate--soon"
-               style="--plate:#1b302c; --plate-2:#101c1a; --on:#f3eee2; --on-muted:rgba(243,238,226,.68); --accent:#e3a877">
+               style="--plate:#1b302c; --plate-2:#101c1a; --on:#f3eee2; --on-muted:rgba(243,238,226,.68)">
         <div class="plate__id">
           <img class="plate__icon" src="learn-phonics/icon.png" width="64" height="64" alt="" loading="lazy">
           <div>
             <h3 class="plate__name">Learn Phonics</h3>
-            <p class="plate__eyebrow">Not out yet</p>
           </div>
         </div>
         <p class="plate__line">Letter sounds, blending and first words — phonics at a child's own pace.</p>
