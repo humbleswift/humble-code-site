@@ -16,22 +16,23 @@ Static site for humble-code.com. No build step. GitHub Pages deploys `main`, so 
 
 ## App icons
 
-- Icons display at 56×56. Export them at 180×180 to keep each file around 25–45 KB.
-- Replacing an icon under the same filename needs no change to `index.html`.
+- Icons display at up to 64×64. Export them at 180×180 to keep each file around 25–45 KB.
+- Replacing an icon under the same filename needs no change to any page.
 
 ## Other files
 
 - `app-ads.txt` is required for AdMob app verification. Do not remove or edit it unless the AdMob publisher line changes.
 - `CNAME` points the site at humble-code.com. Do not remove it.
+- `_config.yml` stops GitHub Pages publishing `CLAUDE.md` and `README.md` on the website. `sitemap.xml` lists the home page, `/apps/` and each app's own page, and `robots.txt` points to it: add a new app page to the sitemap.
 
 ## Home page and /apps
 
 - `index.html` shows each live app as one `<article class="plate">`: a coloured card with the app's name, slogan, three facts, App Store button and three screenshot posters. `apps/index.html` (the page the social bios link to) shows the same apps as one `<a class="app app--plate">` card each. Both files carry a "how to add an app" comment; follow it.
 - A change to an app's name, slogan, facts, colours or screenshots goes into BOTH pages, and into the app's own page if it has one.
 - Order on both pages: newest app first.
-- An app that is not out yet goes under "Coming soon" on the home page as one slim plate (`class="plate plate--soon"`): its own colours, icon, name, one sentence and its privacy link, with no posters and no button. On launch it becomes a full plate. Only list apps that are actively being worked on.
+- An app that is not out yet goes under "Coming soon" on the home page as one slim plate (`class="plate plate--soon"`): its own colours, icon, name and one sentence, with no posters, no button and no status line (the heading already says it is coming soon). Its privacy policy goes in the Legal section. On launch it becomes a full plate. Only list apps that are actively being worked on.
 - Matn is paused (archived December 2026) and is not shown anywhere on the site. Its icon stays in `matn/` for when work resumes.
-- Each live app also has its own page: `learn-animals/index.html` and `grounded/index.html` (humble-code.com/learn-animals/ and /grounded/). Each is the app's home-page plate, then every screenshot in a strip, what the app does, its facts and a closing button. Their plate styles and script are copies of the home page's, so when those change in `index.html`, bring the change to both. Only state things the current App Store listing supports. Click names: `appstore-<slug>-page`, `appstore-<slug>-page-bottom`, `<slug>-to-home`, and `help-grounded` for the Grounded help link.
+- Each live app also has its own page: `learn-animals/index.html` and `grounded/index.html` (humble-code.com/learn-animals/ and /grounded/). Each is the app's home-page plate, then every screenshot in a strip, what the app does, its facts and a closing button. Their plate styles and script are copies of the home page's, so when those change in `index.html`, bring the change to both. On the owner's Mac, `python3 _drafts/build_app_pages.py` regenerates both pages from `index.html` and the details at the top of that script; `_drafts/` is local only and never pushed. Only state things the current App Store listing supports. Click names: `appstore-<slug>-page`, `appstore-<slug>-page-bottom`, `<slug>-to-home`, and `help-grounded` for the Grounded help link.
 - A home-page plate ends with exactly two actions: the App Store button and "Learn more". Privacy policies are not linked on the plates. Every app's policy is linked from the Privacy row of the Legal section near the foot of `index.html` (`privacy-<slug>`), so add a new app's policy there. On an app's own page the privacy link sits beside the badge.
 - From the home page a visitor reaches an app's page two ways: the "Learn more" link beside the App Store button (`more-<slug>`) and by tapping the posters, which are wrapped in `<a class="plate__stage">` (`more-<slug>-posters`). `/apps` does not link to app pages: its cards go straight to the App Store.
 - The App Store badge is Apple's own artwork, `app-store-badge.svg` at the site root (from developer.apple.com). Apple's rules: one badge per layout, at least 40px tall, clear space of a quarter of its height, never recoloured, angled or animated, and only for apps that can be downloaded now. So it appears once on each app's own page, and the home page and `/apps`, which list several apps, use plain buttons instead.
@@ -42,5 +43,5 @@ Static site for humble-code.com. No build step. GitHub Pages deploys `main`, so 
 ## Analytics
 
 - Every HTML page carries the GoatCounter script just before `</head>`, exactly as in `index.html`. Any new page must include it. The dashboard is at humble-code.goatcounter.com; it is cookie-free, so no consent banner is needed.
-- The home page links carry `data-goatcounter-click` attributes so App Store, privacy, terms and email clicks show as named events. Give any new App Store button one, e.g. `appstore-<app>`. The footer link from the home page to `/apps` is `home-to-apps`; the `/apps` buttons use `appstore-<app>-bio` and keep the `pt=`/`ct=bio` campaign tokens in their links. No footer disclosure line is shown; the owner chose not to have one.
+- Links carry `data-goatcounter-click` attributes so App Store, "Learn more", privacy, terms and email clicks show as named events. Give any new App Store button one, e.g. `appstore-<app>`. The footer link from the home page to `/apps` is `home-to-apps`; the `/apps` buttons use `appstore-<app>-bio` and keep the `pt=`/`ct=bio` campaign tokens in their links. No footer disclosure line is shown; the owner chose not to have one.
 - `google1a0f70b28bd0e1db.html` verifies humble-code.com in Google Search Console. Do not remove it; Google re-checks it periodically.
