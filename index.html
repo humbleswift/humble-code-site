@@ -446,7 +446,8 @@ a.plate__stage:focus-visible { outline-offset: -8px; border-radius: 20px; }
 
 /* ---------- Coming soon: a slim plate, no screenshots yet ----------
    The same card as a live app, in the app's own colours, but only as tall as
-   its words: icon and name, and one sentence. When the app
+   its words: icon and name (with the launch month under it, if known), and
+   one sentence. When the app
    launches, replace it with a full plate in the section above. */
 
 .soon { padding: 4px 0 16px; }
@@ -461,7 +462,8 @@ a.plate__stage:focus-visible { outline-offset: -8px; border-radius: 20px; }
   padding: clamp(24px, 3.2vw, 36px) clamp(24px, 4.4vw, 56px);
 }
 .plate--soon .plate__id { margin-bottom: 0; }
-.plate--soon .plate__name { margin-bottom: 0; }
+.plate--soon .plate__name:last-child { margin-bottom: 0; }
+.plate--soon .plate__eyebrow { color: var(--on-muted); }
 .plate--soon .plate__line { flex: 1 1 280px; max-width: none; margin: 0; }
 
 .tagline { color: var(--ink-muted); font-size: 14.5px; margin: 0 0 20px; }
@@ -665,7 +667,9 @@ footer {
     An app that is not out yet is one slim plate: class "plate plate--soon",
     its own colours (--plate, --plate-2, --on, --on-muted), icon, name and one
     sentence. No posters, no button and no status line: the heading already
-    says it is coming soon. Its privacy policy goes in the Legal section.
+    says it is coming soon. If the owner has given a launch month, it goes
+    under the name as a "plate__eyebrow" line (e.g. January 2027).
+    Its privacy policy goes in the Legal section.
     On launch day, move the app up as a full plate (see the notes above).
   -->
   <section class="soon" id="development">
@@ -679,6 +683,7 @@ footer {
           <img class="plate__icon" src="learn-phonics/icon.png" width="64" height="64" alt="" loading="lazy">
           <div>
             <h3 class="plate__name">Learn Phonics</h3>
+            <p class="plate__eyebrow">January 2027</p>
           </div>
         </div>
         <p class="plate__line">Letter sounds, blending and first words — phonics at a child's own pace.</p>
