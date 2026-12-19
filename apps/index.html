@@ -27,6 +27,13 @@
    <span class="app__shots">: the small 440 x 956 copies of its screenshots.
    The SECOND poster is the lead: the other two fan out from behind it.
    The first card's posters load eagerly; every later card's are lazy.
+
+   An app that is not out yet stays at the foot, under "Coming soon". Once it
+   has App Store screenshots its card is the same, but a <div class="app
+   app--plate"> rather than a link, with no "Open in the App Store" button,
+   and its launch month closes its sentence. Before that it is a plain
+   <div class="app soon"> row: icon, name and one sentence.
+   On launch it moves to the top of "On the App Store" as a link with a button.
    ========================================================================== */
 
 :root {
@@ -235,6 +242,7 @@ a.app--plate:focus-visible { outline: 2px solid var(--brass); outline-offset: 3p
   .js .app.is-open .app__shots img { opacity: 1; transform: none; }
 }
 
+/* A coming-soon app with no screenshots yet: a plain, dimmed row. */
 .app.soon { opacity: 0.7; }
 
 /* ---------- Foot ---------- */
@@ -310,10 +318,16 @@ footer { text-align: center; padding-top: 6px; }
     <p class="label">Coming soon</p>
     <div class="apps">
 
-      <div class="app soon">
+      <div class="app app--plate"
+           style="--plate:#1b302c; --plate-2:#101c1a; --on:#f3eee2; --on-muted:rgba(243,238,226,.68); --accent:#f6b51e; --btn-bg:#f3eee2; --btn-ink:#14211e">
         <img src="../learn-phonics/icon.png" alt="" width="64" height="64">
         <h2>Learn Phonics</h2>
-        <p>Letter sounds, blending and first words.</p>
+        <p>Phonics for Reception and Year&nbsp;1. Coming January&nbsp;2027.</p>
+        <span class="app__shots">
+          <img src="../learn-phonics/posters/sm/01.webp" width="440" height="956" alt="" loading="lazy" decoding="async">
+          <img src="../learn-phonics/posters/sm/02.webp" width="440" height="956" alt="" loading="lazy" decoding="async">
+          <img src="../learn-phonics/posters/sm/03.webp" width="440" height="956" alt="" loading="lazy" decoding="async">
+        </span>
       </div>
 
     </div>
